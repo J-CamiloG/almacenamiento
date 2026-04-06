@@ -1,0 +1,15 @@
+@namespace Viventa.Theme.Login
+@inherits ThemeBase
+
+<main class="viventa-login-theme" role="main">
+    <div class="viventa-login-theme__surface">
+        <Pane Name="@PaneNames.Default" />
+    </div>
+    <CookieConsent />
+</main>
+
+@code {
+    public override string Name => "Default";
+
+    public override string Panes => PaneNames.Default;
+}

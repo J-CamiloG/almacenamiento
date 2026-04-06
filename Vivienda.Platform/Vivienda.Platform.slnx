@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Server\Vivienda.Platform.Server.csproj" DefaultStartup="true" />
+  <Project Path="Client\Vivienda.Platform.Client.csproj" />
+  <Project Path="Shared\Vivienda.Platform.Shared.csproj" />
+</Solution>

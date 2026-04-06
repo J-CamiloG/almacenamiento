@@ -1,0 +1,240 @@
+@using System.Net
+@namespace Viventa.Login
+@inherits ModuleBase
+@inject NavigationManager NavigationManager
+@inject IUserService UserService
+@inject ISettingService SettingService
+@inject IServiceProvider ServiceProvider
+
+@if (PageState.User != null)
+{
+    <ModuleMessage Message="Ya tienes una sesion iniciada." Type="MessageType.Info" />
+}
+else
+{
+    <div class="viventa-login-shell">
+        <section class="viventa-login-hero">
+            <div class="viventa-login-hero__overlay"></div>
+            <div class="viventa-login-hero__content">
+                <span class="viventa-login-hero__eyebrow">Viventa Home</span>
+                <h1>Conectando suenos desde el exterior</h1>
+                <p>
+                    Accede a la plataforma administrativa para gestionar proyectos, cotizaciones
+                    y seguimiento comercial desde una sola experiencia.
+                </p>
+            </div>
+        </section>
+
+        <section class="viventa-login-panel">
+            <div class="viventa-login-card">
+                <div class="viventa-login-brand">
+                    <div class="viventa-login-brand__mark">V</div>
+                    <div>
+                        <div class="viventa-login-brand__name">Viventa Home</div>
+                        <div class="viventa-login-brand__subtext">Plataforma Administrativa</div>
+                    </div>
+                </div>
+
+                <div class="viventa-login-copy">
+                    <h2>Bienvenido de nuevo</h2>
+                    <p>Ingresa tus credenciales para acceder.</p>
+                </div>
+
+                <form @ref="loginForm" class="viventa-login-form @(validated ? "was-validated" : "")" novalidate>
+                    <div class="viventa-login-field">
+                        <label for="@CredentialId">Usuario o correo electronico</label>
+                        <input id="@CredentialId"
+                               @ref="credentialInput"
+                               type="text"
+                               class="form-control"
+                               placeholder="usuario o correo"
+                               @bind="_username"
+                               @bind:event="oninput"
+                               autocomplete="username"
+                               required />
+                    </div>
+
+                    <div class="viventa-login-field">
+                        <label for="@PasswordId">Contrasena</label>
+                        <div class="viventa-login-password">
+                            <input id="@PasswordId"
+                                   @ref="passwordInput"
+                                   type="@_passwordType"
+                                   class="form-control"
+                                   placeholder="Ingresa tu contrasena"
+                                   @bind="_password"
+                                   @bind:event="oninput"
+                                   autocomplete="current-password"
+                                   required />
+                            <button type="button" class="viventa-login-password__toggle" @onclick="TogglePassword">
+                                @(_passwordType == "password" ? "Mostrar" : "Ocultar")
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="viventa-login-actions">
+                        @if (!_alwaysRemember)
+                        {
+                            <label class="viventa-login-remember">
+                                <input type="checkbox" @bind="_remember" />
+                                <span>Recordarme</span>
+                            </label>
+                        }
+
+                        <button type="button" class="viventa-login-link" @onclick="NavigateToReset">
+                            Olvide mi contrasena
+                        </button>
+                    </div>
+
+                    <button type="button"
+                            class="viventa-login-submit"
+                            disabled="@IsBusy"
+                            @onclick="Login">
+                        @(IsBusy ? "Ingresando..." : "Iniciar sesion")
+                    </button>
+                </form>
+
+                @if (!string.IsNullOrEmpty(Notice))
+                {
+                    <div class="viventa-login-notice @NoticeCssClass">
+                        @Notice
+                    </div>
+                }
+
+                <div class="viventa-login-legal">
+                    Al iniciar sesion aceptas los terminos de servicio y la politica de privacidad.
+                </div>
+            </div>
+        </section>
+    </div>
+}
+
+@code {
+    private const string CredentialId = "viventa-login-credential";
+    private const string PasswordId = "viventa-login-password";
+
+    private ElementReference loginForm;
+    private ElementReference credentialInput;
+    private ElementReference passwordInput;
+
+    private bool validated;
+    private bool _remember;
+    private bool _alwaysRemember;
+    private string _username = string.Empty;
+    private string _password = string.Empty;
+    private string _passwordType = "password";
+    private string _returnUrl = string.Empty;
+
+    private string Notice = string.Empty;
+    private string NoticeCssClass = "is-info";
+    private bool IsBusy;
+
+    public override SecurityAccessLevel SecurityAccessLevel => SecurityAccessLevel.Anonymous;
+
+    public override List<Resource> Resources => new()
+    {
+        new Stylesheet(ModulePath() + "Module.css")
+    };
+
+    protected override Task OnInitializedAsync()
+    {
+        _alwaysRemember = bool.Parse(SettingService.GetSetting(PageState.Site.Settings, "LoginOptions:AlwaysRemember", "false"));
+        _returnUrl = !string.IsNullOrEmpty(PageState.ReturnUrl) ? PageState.ReturnUrl : PageState.Alias.Path;
+        return Task.CompletedTask;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && PageState.User == null)
+        {
+            await credentialInput.FocusAsync();
+        }
+
+        if (PageState.User != null && !UserSecurity.IsAuthorized(PageState.User, RoleNames.Admin))
+        {
+            NavigationManager.NavigateTo(_returnUrl);
+        }
+    }
+
+    private void TogglePassword()
+    {
+        _passwordType = _passwordType == "password" ? "text" : "password";
+    }
+
+    private void NavigateToReset()
+    {
+        NavigationManager.NavigateTo(NavigateUrl("reset"));
+    }
+
+    private async Task Login()
+    {
+        Notice = string.Empty;
+        validated = true;
+
+        if (string.IsNullOrWhiteSpace(_username) || string.IsNullOrWhiteSpace(_password))
+        {
+            SetNotice("Debes completar usuario y contrasena.", "is-warning");
+            return;
+        }
+
+        IsBusy = true;
+
+        try
+        {
+            var remember = _alwaysRemember || _remember;
+            var hybrid = PageState.Runtime == Runtime.Hybrid;
+            var user = new User
+            {
+                SiteId = PageState.Site.SiteId,
+                Username = _username,
+                Password = _password,
+                LastIPAddress = SiteState.RemoteIPAddress
+            };
+
+            user = await UserService.LoginUserAsync(user, hybrid, remember);
+
+            if (user != null && user.IsAuthenticated)
+            {
+                if (hybrid)
+                {
+                    var authStateProvider = (IdentityAuthenticationStateProvider)ServiceProvider.GetService(typeof(IdentityAuthenticationStateProvider));
+                    authStateProvider?.NotifyAuthenticationChanged();
+                    NavigationManager.NavigateTo(NavigateUrl(_returnUrl, true));
+                }
+                else
+                {
+                    var interop = new Interop(JSRuntime);
+                    var fields = new
+                    {
+                        __RequestVerificationToken = SiteState.AntiForgeryToken,
+                        username = _username,
+                        password = _password,
+                        remember,
+                        returnurl = WebUtility.UrlEncode(_returnUrl)
+                    };
+                    var url = Utilities.TenantUrl(PageState.Alias, "/pages/login/");
+                    await interop.SubmitForm(url, fields);
+                }
+            }
+            else
+            {
+                SetNotice("No fue posible iniciar sesion. Verifica tus credenciales.", "is-error");
+            }
+        }
+        catch (Exception ex)
+        {
+            await logger.LogError(ex, "Error performing Viventa login {Error}", ex.Message);
+            SetNotice("Ocurrio un error al iniciar sesion. Intenta nuevamente.", "is-error");
+        }
+        finally
+        {
+            IsBusy = false;
+        }
+    }
+
+    private void SetNotice(string message, string cssClass)
+    {
+        Notice = message;
+        NoticeCssClass = cssClass;
+    }
+}

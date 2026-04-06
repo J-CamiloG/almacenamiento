@@ -1,0 +1,40 @@
+.viventa-login-theme {
+    min-height: 100vh;
+    background: #05070e;
+}
+
+.viventa-login-theme__surface {
+    min-height: 100vh;
+}
+
+.viventa-login-theme .container,
+.viventa-login-theme .content,
+.viventa-login-theme .row,
+.viventa-login-theme [class*="col-"] {
+    margin: 0;
+    padding: 0;
+    max-width: none;
+}
+
+.viventa-login-theme .app-moduletitle,
+.viventa-login-theme .app-moduleactions,
+.viventa-login-theme .module-edit {
+    display: none !important;
+}
+
+.viventa-login-theme .app-module,
+.viventa-login-theme .module-pane,
+.viventa-login-theme .default-pane {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+}
+
+.viventa-login-theme .alert {
+    margin: 0;
+    border-radius: 0;
+}
+
+body:has(.viventa-login-theme) {
+    background: #05070e;
+}

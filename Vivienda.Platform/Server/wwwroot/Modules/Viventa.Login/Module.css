@@ -1,0 +1,292 @@
+.viventa-login-shell {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(360px, 520px);
+    background:
+        radial-gradient(circle at top left, rgba(230, 0, 100, 0.16), transparent 32%),
+        linear-gradient(135deg, #f7f9fc 0%, #eef3fb 100%);
+}
+
+.viventa-login-theme .viventa-login-shell {
+    min-height: 100vh;
+}
+
+.viventa-login-hero {
+    position: relative;
+    overflow: hidden;
+    min-height: 100%;
+    background:
+        linear-gradient(135deg, rgba(50, 55, 85, 0.95), rgba(50, 55, 85, 0.82)),
+        radial-gradient(circle at 18% 20%, rgba(230, 0, 100, 0.45), transparent 28%),
+        radial-gradient(circle at 76% 24%, rgba(255, 255, 255, 0.12), transparent 22%),
+        radial-gradient(circle at 72% 78%, rgba(230, 0, 100, 0.28), transparent 26%),
+        linear-gradient(120deg, #29304d 0%, #323755 45%, #3a4168 100%);
+}
+
+.viventa-login-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+    background-size: 28px 28px;
+    opacity: 0.22;
+}
+
+.viventa-login-hero__content {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    padding: 80px 64px;
+    color: #fff;
+}
+
+.viventa-login-hero__eyebrow {
+    display: inline-flex;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.viventa-login-hero__content h1 {
+    margin: 24px 0 16px;
+    font-size: clamp(2.4rem, 4vw, 4.2rem);
+    line-height: 1.02;
+    font-weight: 800;
+}
+
+.viventa-login-hero__content p {
+    max-width: 460px;
+    font-size: 1rem;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.viventa-login-panel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+}
+
+.viventa-login-card {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid rgba(50, 55, 85, 0.08);
+    border-radius: 28px;
+    box-shadow: 0 24px 60px rgba(50, 55, 85, 0.18);
+    padding: 32px;
+    backdrop-filter: blur(10px);
+}
+
+.viventa-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.viventa-login-brand__mark {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #e60064, #ff4e9d);
+    color: #fff;
+    font-size: 1.4rem;
+    font-weight: 800;
+    box-shadow: 0 16px 26px rgba(230, 0, 100, 0.24);
+}
+
+.viventa-login-brand__name {
+    color: #323755;
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.viventa-login-brand__subtext {
+    color: #697089;
+    font-size: 0.9rem;
+}
+
+.viventa-login-copy {
+    margin: 28px 0 24px;
+}
+
+.viventa-login-copy h2 {
+    margin: 0 0 8px;
+    color: #323755;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.viventa-login-copy p {
+    margin: 0;
+    color: #697089;
+}
+
+.viventa-login-form {
+    display: grid;
+    gap: 18px;
+}
+
+.viventa-login-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #323755;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.viventa-login-field .form-control {
+    min-height: 52px;
+    border-radius: 14px;
+    border: 1px solid #d6dbea;
+    background: #fff;
+    box-shadow: none;
+    padding: 0.85rem 1rem;
+    color: #20243a;
+}
+
+.viventa-login-field .form-control:focus {
+    border-color: #e60064;
+    box-shadow: 0 0 0 4px rgba(230, 0, 100, 0.12);
+}
+
+.viventa-login-password {
+    position: relative;
+}
+
+.viventa-login-password .form-control {
+    padding-right: 92px;
+}
+
+.viventa-login-password__toggle {
+    position: absolute;
+    top: 50%;
+    right: 14px;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #697089;
+    font-size: 0.84rem;
+    font-weight: 700;
+}
+
+.viventa-login-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.viventa-login-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #4d536c;
+    font-size: 0.92rem;
+}
+
+.viventa-login-link {
+    border: 0;
+    background: transparent;
+    color: #e60064;
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+.viventa-login-submit {
+    min-height: 56px;
+    border: 0;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #e60064, #c70058);
+    color: #fff;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    box-shadow: 0 18px 30px rgba(230, 0, 100, 0.2);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+}
+
+.viventa-login-submit:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 22px 34px rgba(230, 0, 100, 0.28);
+}
+
+.viventa-login-submit:disabled {
+    opacity: 0.7;
+    cursor: wait;
+}
+
+.viventa-login-notice {
+    margin-top: 18px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.viventa-login-notice.is-info {
+    background: rgba(50, 55, 85, 0.08);
+    color: #323755;
+}
+
+.viventa-login-notice.is-warning {
+    background: rgba(242, 169, 0, 0.12);
+    color: #9a5b00;
+}
+
+.viventa-login-notice.is-error {
+    background: rgba(226, 47, 89, 0.12);
+    color: #9c1738;
+}
+
+.viventa-login-legal {
+    margin-top: 24px;
+    color: #7d8499;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    text-align: center;
+}
+
+@media (max-width: 991.98px) {
+    .viventa-login-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+    }
+
+    .viventa-login-hero {
+        min-height: 280px;
+    }
+
+    .viventa-login-hero__content {
+        padding: 48px 24px;
+    }
+
+    .viventa-login-panel {
+        padding: 24px;
+        margin-top: -36px;
+        position: relative;
+        z-index: 2;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .viventa-login-panel {
+        padding: 16px;
+        margin-top: -24px;
+    }
+
+    .viventa-login-card {
+        padding: 24px 18px;
+        border-radius: 22px;
+    }
+
+    .viventa-login-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
